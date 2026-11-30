@@ -6,6 +6,8 @@
 
 **Python 分層大數（Layered Big Number）函式庫，支援分數四重冪（Tetration）、超對數（Super-Logarithm / `slog`）、超根、五重冪，以及 Arb 區間與 Lean 4 形式化證明界。**
 
+[![Release](https://img.shields.io/github/v/release/Superboy234/bignum-plus)](https://github.com/Superboy234/bignum-plus/releases/tag/v0.1.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![Core Dependencies](https://img.shields.io/badge/Core%20Dependencies-stdlib%20only-2EA44F)](pyproject.toml)
 [![Interval Arithmetic](https://img.shields.io/badge/Optional%20Certified-Arb%20%2F%20python--flint-blue)](pyproject.toml)
@@ -209,4 +211,4 @@ python -B -m research.large_base_benchmark
 
 ## 授權資訊
 
-本倉庫目前尚未包含根目錄 `LICENSE` 檔案；第三方數值資料與上游授權聲明請見 [`bignum_plus/THIRD_PARTY_NOTICES.txt`](bignum_plus/THIRD_PARTY_NOTICES.txt)。
+本專案以 [MIT License](LICENSE) 授權釋出（`Copyright (c) 2026 Superboy234`）。第三方數值資料與上游授權聲明請見 [`bignum_plus/THIRD_PARTY_NOTICES.txt`](bignum_plus/THIRD_PARTY_NOTICES.txt)。

@@ -6,6 +6,8 @@
 
 **Layered real arithmetic, fractional tetration, super-logarithms (`slog`), super-roots, pentation, and certified interval/Lean 4 bounds in Python.**
 
+[![Release](https://img.shields.io/github/v/release/Superboy234/bignum-plus)](https://github.com/Superboy234/bignum-plus/releases/tag/v0.1.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![Core Dependencies](https://img.shields.io/badge/Core%20Dependencies-stdlib%20only-2EA44F)](pyproject.toml)
 [![Interval Arithmetic](https://img.shields.io/badge/Optional%20Certified-Arb%20%2F%20python--flint-blue)](pyproject.toml)
@@ -209,4 +211,4 @@ Critical-section base tables inherit seed data from `break_eternity.js` (MIT), e
 
 ## License
 
-No repository-level `LICENSE` file is currently included. See [`bignum_plus/THIRD_PARTY_NOTICES.txt`](bignum_plus/THIRD_PARTY_NOTICES.txt) for third-party numerical data licenses and attributions.
+This project is licensed under the [MIT License](LICENSE) (`Copyright (c) 2026 Superboy234`). See [`bignum_plus/THIRD_PARTY_NOTICES.txt`](bignum_plus/THIRD_PARTY_NOTICES.txt) for third-party numerical data licenses and attributions.
