@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bignum-plus"
+version = "0.1.0"
+description = "Layered real arithmetic, fractional tetration, and super-logarithms"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+certified = ["python-flint==0.9.0"]
+research = ["numpy", "scipy", "python-flint==0.9.0"]
+
+[tool.setuptools]
+packages = ["bignum_plus"]
+
+[tool.setuptools.package-data]
+bignum_plus = ["*.md", "THIRD_PARTY_NOTICES.txt"]
