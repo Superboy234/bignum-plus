@@ -21,4 +21,4 @@ python -m unittest discover -s tests -v
 python -B -m research.fractional_benchmark
 ```
 
-[套件用法與底數範圍](bignum_plus/README.md) · [數值誤差、速度與 Lean 驗證](bignum_plus/PRECISION_ROADMAP.md) · [第三方授權聲明](bignum_plus/THIRD_PARTY_NOTICES.txt)
+[套件用法與底數範圍](bignum_plus/README.md) · [大底數獨立基準與速度](research/LARGE_BASES.md) · [數值誤差、速度與 Lean 驗證](bignum_plus/PRECISION_ROADMAP.md) · [第三方授權聲明](bignum_plus/THIRD_PARTY_NOTICES.txt)

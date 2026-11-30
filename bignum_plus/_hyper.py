@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Sequence
 
 from ._constants import CRITICAL_HEADERS, CRITICAL_TETR_VALUES, _DIRECT_LIMIT, _DIRECT_MINIMUM
 from ._sampling import TetrationSegment
+from ._large_data import LARGE_PHASE_ROWS
 
 if TYPE_CHECKING:
     from ._core import BigNum
@@ -18,6 +19,7 @@ _MIN_TOWER_BASE = math.exp(-math.e)
 _MAX_TOWER_BASE = math.exp(1 / math.e)
 _BRANCH_POINT = -1 / math.e
 _FloatKnots = tuple[tuple[float, ...], tuple[float, ...]]
+_Cubics = tuple[tuple[float, float, float], ...]
 
 
 class HyperOperations:
@@ -40,7 +42,8 @@ class HyperOperations:
         Fractional heights use a shared coordinate for each monotone orbit
         for bases greater than 1. The orbit through 1 has finite heights
         greater than -2. Its fundamental segment uses the critical table for
-        bases from 1.7 through 10 and an endpoint-matched profile outside it.
+        bases from 1.7 through 10, dedicated phase tables for 20 and 100,
+        and an endpoint-matched profile for other bases.
         Pass ``segment`` to reuse a prepared curve for the same base, or
         ``analytic=False`` for the geometric approximation. Bases between 0 and 1 use an oscillating
         interpolation for positive heights. Base 1 is constant above zero.
@@ -89,7 +92,9 @@ class HyperOperations:
 
         use_table = knots is None and analytic and self._has_critical_table(base_float)
         if analytic and not use_table and knots is None and not linear_fallback:
-            return cls._nan()
+            log_base = self._fallback_log_base(base_float)
+            if log_base is None or self._large_phase_curve(log_base) is None:
+                return cls._nan()
         if self < one:
             return self._oscillating_tower(value, steps, fraction, max_iters)
 
@@ -345,8 +350,11 @@ class HyperOperations:
             return self.ln().to_float(percision=False)
         return None
 
-    @staticmethod
-    def _smooth_fraction(t: float, log_base: float) -> float:
+    @classmethod
+    def _smooth_fraction(cls, t: float, log_base: float) -> float:
+        curve = cls._large_phase_curve(log_base)
+        if curve is not None:
+            return cls._interpolate_critical_row(t, *curve)
         # A(t) = (log(base)**t - 1) / (log(base) - 1). Its endpoint
         # derivatives satisfy A'(1) = log(base) * A'(0).
         phase = math.log(log_base)
@@ -357,10 +365,24 @@ class HyperOperations:
         value = cls._clamp(value, 0.0, 1.0)
         if value in (0.0, 1.0) or log_base == 1:
             return value
+        curve = cls._large_phase_curve(log_base)
+        if curve is not None:
+            return cls._invert_critical_row(value, *curve)
         phase = math.log(log_base)
         if log_base < 1 and value > 0.5:
             return math.log((1 - value) + log_base * value) / phase
         return math.log1p((log_base - 1) * value) / phase
+
+    @classmethod
+    @lru_cache(maxsize=256)
+    def _large_phase_curve(cls, log_base: float) -> tuple[tuple[float, ...], _Cubics] | None:
+        headers = tuple(math.log(float(b)) for b in LARGE_PHASE_ROWS)
+        if not headers[0] <= log_base <= headers[-1]:
+            return None
+        for header, row in zip(headers, LARGE_PHASE_ROWS.values()):
+            if abs(log_base - header) <= 4 * math.ulp(header):
+                return row, tuple(cls._critical_cubic(row, i) for i in range(len(row) - 1))
+        return None
 
     def _tower_fixed_points(self, base_float: float | None) -> tuple[BigNum, BigNum] | None:
         if base_float is None or not 1 < base_float <= _MAX_TOWER_BASE:
@@ -725,7 +747,9 @@ class HyperOperations:
         return cls._interpolate_critical_row(height, knots)
 
     @classmethod
-    def _interpolate_critical_row(cls, height: float, knots: Sequence[float]) -> float:
+    def _interpolate_critical_row(
+        cls, height: float, knots: Sequence[float], coefficients: _Cubics | None = None,
+    ) -> float:
         """Uniform-grid PCHIP using Fritsch–Butland harmonic slopes.
 
         Slopes are in sample-index units. Endpoint slopes use the standard
@@ -738,22 +762,22 @@ class HyperOperations:
         if index == len(knots) - 1:
             return knots[index]
         t = position - index
-        a, b, c = cls._critical_cubic(knots, index)
+        a, b, c = cls._critical_cubic(knots, index) if coefficients is None else coefficients[index]
         return knots[index] + t * (a + t * (b + t * c))
 
     @staticmethod
     def _critical_cubic(knots: Sequence[float], index: int) -> tuple[float, float, float]:
-        delta = [b - a for a, b in zip(knots, knots[1:])]
-        if len(delta) == 1:
-            return delta[0], 0.0, 0.0
+        if len(knots) == 2:
+            return knots[1] - knots[0], 0.0, 0.0
 
         def slope(i: int) -> float:
             if 0 < i < len(knots) - 1:
-                left, right = delta[i - 1], delta[i]
+                left, right = knots[i] - knots[i - 1], knots[i + 1] - knots[i]
                 if left * right <= 0:
                     return 0.0
                 return 2 * left * right / (left + right)
-            first, second = (delta[0], delta[1]) if i == 0 else (delta[-1], delta[-2])
+            first, second = ((knots[1] - knots[0], knots[2] - knots[1]) if i == 0
+                             else (knots[-1] - knots[-2], knots[-2] - knots[-3]))
             estimate = (3 * first - second) / 2
             if estimate * first <= 0:
                 return 0.0
@@ -761,7 +785,7 @@ class HyperOperations:
                 return 3 * first
             return estimate
 
-        change = delta[index]
+        change = knots[index + 1] - knots[index]
         left, right = slope(index), slope(index + 1)
         return left, 3 * change - 2 * left - right, left + right - 2 * change
 
@@ -786,7 +810,9 @@ class HyperOperations:
         return cls._invert_critical_row(b ** cls._clamp(height, 0.0, 1.0), knots) - 1
 
     @classmethod
-    def _invert_critical_row(cls, value: float, knots: Sequence[float]) -> float:
+    def _invert_critical_row(
+        cls, value: float, knots: Sequence[float], coefficients: _Cubics | None = None,
+    ) -> float:
         index = cls._find_interval(knots, value)
         if value <= knots[0]:
             return 0.0
@@ -795,7 +821,7 @@ class HyperOperations:
         offset = value - knots[index]
         if offset == 0:
             return index / (len(knots) - 1)
-        a, b, c = cls._critical_cubic(knots, index)
+        a, b, c = cls._critical_cubic(knots, index) if coefficients is None else coefficients[index]
         lo, hi = 0.0, 1.0
         t = offset / (knots[index + 1] - knots[index])
         for _ in range(64):

@@ -1,0 +1,850 @@
+{
+  "20": {
+    "before": {
+      "max_phase_error": 0.019247280438753456,
+      "max_slog_error": 0.013474215721332228,
+      "samples": [
+        {
+          "height": -1.987,
+          "phase_error": 0.0011134504318646857,
+          "slog_error": 0.001994444874612311,
+          "output_normalized_error": 0.030025976320858194,
+          "tetrate_us": 8.499999821651727,
+          "slog_us": 7.700000132899731
+        },
+        {
+          "height": -1.813,
+          "phase_error": 0.00862965734342691,
+          "slog_error": 0.012696382605895229,
+          "output_normalized_error": 0.02433486907168636,
+          "tetrate_us": 8.520999981556088,
+          "slog_us": 7.4300001142546535
+        },
+        {
+          "height": -1.637,
+          "phase_error": 0.004572746874043521,
+          "slog_error": 0.005568013306833652,
+          "output_normalized_error": 0.006169036063754574,
+          "tetrate_us": 8.79500003065914,
+          "slog_us": 7.113000028766692
+        },
+        {
+          "height": -1.417,
+          "phase_error": 0.010383356453390724,
+          "slog_error": 0.010017096833785377,
+          "output_normalized_error": 0.00781231290383072,
+          "tetrate_us": 9.04499989701435,
+          "slog_us": 7.136999920476228
+        },
+        {
+          "height": -1.123,
+          "phase_error": 0.019247280438753456,
+          "slog_error": 0.013474215721332117,
+          "output_normalized_error": 0.008022734195276188,
+          "tetrate_us": 8.684000058565289,
+          "slog_us": 7.249999907799065
+        },
+        {
+          "height": -0.987,
+          "phase_error": 0.0011134504318646267,
+          "slog_error": 0.0019944448746122,
+          "output_normalized_error": 0.0011134504318646267,
+          "tetrate_us": 5.335999885573983,
+          "slog_us": 6.889000069350004
+        },
+        {
+          "height": -0.813,
+          "phase_error": 0.00862965734342687,
+          "slog_error": 0.012696382605895229,
+          "output_normalized_error": 0.00862965734342687,
+          "tetrate_us": 5.329999839887023,
+          "slog_us": 6.365999870467931
+        },
+        {
+          "height": -0.637,
+          "phase_error": 0.004572746874043521,
+          "slog_error": 0.005568013306833652,
+          "output_normalized_error": 0.004572746874043521,
+          "tetrate_us": 5.662000039592385,
+          "slog_us": 5.933000065851957
+        },
+        {
+          "height": -0.417,
+          "phase_error": 0.010383356453390724,
+          "slog_error": 0.010017096833785322,
+          "output_normalized_error": 0.010383356453390724,
+          "tetrate_us": 5.219000158831477,
+          "slog_us": 6.924000044818968
+        },
+        {
+          "height": -0.123,
+          "phase_error": 0.019247280438753456,
+          "slog_error": 0.013474215721332228,
+          "output_normalized_error": 0.019247280438753456,
+          "tetrate_us": 5.691999976988882,
+          "slog_us": 6.1729998560622334
+        },
+        {
+          "height": 0.013,
+          "phase_error": 0.0011134504318646155,
+          "slog_error": 0.0019944448746121533,
+          "output_normalized_error": 0.0033300424623643105,
+          "tetrate_us": 6.622000073548406,
+          "slog_us": 11.031999893020838
+        },
+        {
+          "height": 0.187,
+          "phase_error": 0.00862965734342691,
+          "slog_error": 0.012696382605895284,
+          "output_normalized_error": 0.025520837490148246,
+          "tetrate_us": 6.037999992258847,
+          "slog_us": 11.301999911665916
+        },
+        {
+          "height": 0.363,
+          "phase_error": 0.004572746874043521,
+          "slog_error": 0.005568013306833708,
+          "output_normalized_error": 0.013605324826690211,
+          "tetrate_us": 7.069999992381781,
+          "slog_us": 11.719999893102795
+        },
+        {
+          "height": 0.583,
+          "phase_error": 0.010383356453390724,
+          "slog_error": 0.010017096833785266,
+          "output_normalized_error": 0.03159459547226398,
+          "tetrate_us": 6.128000095486641,
+          "slog_us": 11.376000184100121
+        },
+        {
+          "height": 0.877,
+          "phase_error": 0.019247280438753456,
+          "slog_error": 0.013474215721332117,
+          "output_normalized_error": 0.05935443519030586,
+          "tetrate_us": 6.396000098902732,
+          "slog_us": 11.36799983214587
+        },
+        {
+          "height": 1.013,
+          "phase_error": 0.0011134504318646874,
+          "slog_error": 0.001994444874612311,
+          "output_normalized_error": 0.010175306475521962,
+          "tetrate_us": 12.423000007402152,
+          "slog_us": 13.27700010733679
+        },
+        {
+          "height": 1.187,
+          "phase_error": 0.008629657343426855,
+          "slog_error": 0.012696382605895229,
+          "output_normalized_error": 0.10455161569102076,
+          "tetrate_us": 11.301999911665916,
+          "slog_us": 12.746999855153263
+        },
+        {
+          "height": 1.363,
+          "phase_error": 0.004572746874043521,
+          "slog_error": 0.005568013306833652,
+          "output_normalized_error": 0.0825174893448085,
+          "tetrate_us": 11.121999996248633,
+          "slog_us": 12.558999878820032
+        },
+        {
+          "height": 1.583,
+          "phase_error": 0.010383356453390724,
+          "slog_error": 0.010017096833785155,
+          "output_normalized_error": 0.4219850319092026,
+          "tetrate_us": 11.746000091079623,
+          "slog_us": 12.271000014152378
+        },
+        {
+          "height": 1.877,
+          "phase_error": 0.019247280438753456,
+          "slog_error": 0.013474215721332117,
+          "output_normalized_error": 5.704791605832532,
+          "tetrate_us": 11.074999929405749,
+          "slog_us": 12.929000076837838
+        }
+      ],
+      "tetrate_us": 8.320249995449558,
+      "slog_us": 9.68295001075603
+    },
+    "after": {
+      "max_phase_error": 7.407684644508694e-09,
+      "max_slog_error": 1.157225826275976e-08,
+      "samples": [
+        {
+          "height": -1.987,
+          "phase_error": 7.407684642773971e-09,
+          "slog_error": 1.157225826275976e-08,
+          "output_normalized_error": 1.860593408599038e-07,
+          "tetrate_us": 9.74599999608472,
+          "slog_us": 8.280999900307506
+        },
+        {
+          "height": -1.813,
+          "phase_error": 4.781339907333759e-09,
+          "slog_error": 7.011019098612792e-09,
+          "output_normalized_error": 1.3003224386132217e-08,
+          "tetrate_us": 9.139000030700117,
+          "slog_us": 8.068000024650246
+        },
+        {
+          "height": -1.637,
+          "phase_error": 1.5255244845135962e-09,
+          "slog_error": 1.982667141575689e-09,
+          "output_normalized_error": 2.0391654476092924e-09,
+          "tetrate_us": 8.948000031523407,
+          "slog_us": 8.71100026415661
+        },
+        {
+          "height": -1.417,
+          "phase_error": 4.770396244691e-09,
+          "slog_error": 4.936244968334336e-09,
+          "output_normalized_error": 3.6315184748225704e-09,
+          "tetrate_us": 9.214000019710511,
+          "slog_us": 8.637999999336898
+        },
+        {
+          "height": -1.123,
+          "phase_error": 5.524523616351473e-09,
+          "slog_error": 3.6661715885344393e-09,
+          "output_normalized_error": 2.3306508806220094e-09,
+          "tetrate_us": 9.706999990157783,
+          "slog_us": 9.06900007976219
+        },
+        {
+          "height": -0.987,
+          "phase_error": 7.407684575119755e-09,
+          "slog_error": 1.1572258040715155e-08,
+          "output_normalized_error": 7.407684575119755e-09,
+          "tetrate_us": 6.775000074412674,
+          "slog_us": 8.3559998893179
+        },
+        {
+          "height": -0.813,
+          "phase_error": 4.781339935089335e-09,
+          "slog_error": 7.011018987590489e-09,
+          "output_normalized_error": 4.781339935089335e-09,
+          "tetrate_us": 6.114999996498227,
+          "slog_us": 8.129999914672226
+        },
+        {
+          "height": -0.637,
+          "phase_error": 1.5255244845135962e-09,
+          "slog_error": 1.982667141575689e-09,
+          "output_normalized_error": 1.5255244845135962e-09,
+          "tetrate_us": 6.1499999719671905,
+          "slog_us": 8.077000093180686
+        },
+        {
+          "height": -0.417,
+          "phase_error": 4.7703961891798485e-09,
+          "slog_error": 4.936244801800882e-09,
+          "output_normalized_error": 4.7703961891798485e-09,
+          "tetrate_us": 5.985000170767307,
+          "slog_us": 7.688000041525811
+        },
+        {
+          "height": -0.123,
+          "phase_error": 5.524523616351473e-09,
+          "slog_error": 3.6661714775121368e-09,
+          "output_normalized_error": 5.524523616351473e-09,
+          "tetrate_us": 6.175000162329525,
+          "slog_us": 7.603999983984977
+        },
+        {
+          "height": 0.013,
+          "phase_error": 7.407684573385032e-09,
+          "slog_error": 1.1572258035510985e-08,
+          "output_normalized_error": 2.2191439415487287e-08,
+          "tetrate_us": 6.698000070173293,
+          "slog_us": 12.806000013370067
+        },
+        {
+          "height": 0.187,
+          "phase_error": 4.781340004478274e-09,
+          "slog_error": 7.011019070857216e-09,
+          "output_normalized_error": 1.4323614484094969e-08,
+          "tetrate_us": 6.431999790947884,
+          "slog_us": 12.955999991390854
+        },
+        {
+          "height": 0.363,
+          "phase_error": 1.5255244567580206e-09,
+          "slog_error": 1.982667141575689e-09,
+          "output_normalized_error": 4.5700628495479614e-09,
+          "tetrate_us": 6.403000152204186,
+          "slog_us": 12.467000051401556
+        },
+        {
+          "height": 0.583,
+          "phase_error": 4.7703961891798485e-09,
+          "slog_error": 4.936244857312033e-09,
+          "output_normalized_error": 1.4290829701108519e-08,
+          "tetrate_us": 6.581000052392483,
+          "slog_us": 13.824000197928399
+        },
+        {
+          "height": 0.877,
+          "phase_error": 5.524523616351473e-09,
+          "slog_error": 3.6661713664898343e-09,
+          "output_normalized_error": 1.65499934646718e-08,
+          "tetrate_us": 7.142999966163188,
+          "slog_us": 13.270000054035336
+        },
+        {
+          "height": 1.013,
+          "phase_error": 7.407684644508694e-09,
+          "slog_error": 1.1572258040715155e-08,
+          "output_normalized_error": 6.815569575565846e-08,
+          "tetrate_us": 13.491999998223037,
+          "slog_us": 14.601000002585351
+        },
+        {
+          "height": 1.187,
+          "phase_error": 4.781339948967123e-09,
+          "slog_error": 7.011019098612792e-09,
+          "output_normalized_error": 6.197941913512604e-08,
+          "tetrate_us": 12.741000100504607,
+          "slog_us": 14.393000165000558
+        },
+        {
+          "height": 1.363,
+          "phase_error": 1.5255244567580206e-09,
+          "slog_error": 1.982667141575689e-09,
+          "output_normalized_error": 2.892851680376441e-08,
+          "tetrate_us": 12.586000084411353,
+          "slog_us": 14.002000098116696
+        },
+        {
+          "height": 1.583,
+          "phase_error": 4.7703961891798485e-09,
+          "slog_error": 4.936244968334336e-09,
+          "output_normalized_error": 1.5924054415402363e-07,
+          "tetrate_us": 12.605999945662916,
+          "slog_us": 13.982999953441322
+        },
+        {
+          "height": 1.877,
+          "phase_error": 5.524523616351473e-09,
+          "slog_error": 3.6661713664898343e-09,
+          "output_normalized_error": 5.30570413739901e-07,
+          "tetrate_us": 12.435000098776072,
+          "slog_us": 15.247999981511384
+        }
+      ],
+      "tetrate_us": 9.408350000740029,
+      "slog_us": 12.117000005673617
+    }
+  },
+  "100": {
+    "before": {
+      "max_phase_error": 0.026224081051418824,
+      "max_slog_error": 0.01642498483124344,
+      "samples": [
+        {
+          "height": -1.987,
+          "phase_error": 0.0010456750812128856,
+          "slog_error": 0.002415510499451212,
+          "output_normalized_error": 0.03432110966612013,
+          "tetrate_us": 8.83500004420057,
+          "slog_us": 7.46300007449463
+        },
+        {
+          "height": -1.813,
+          "phase_error": 0.008402047293963391,
+          "slog_error": 0.014739968267835968,
+          "output_normalized_error": 0.01903996314526296,
+          "tetrate_us": 8.692000119481236,
+          "slog_us": 7.852000126149505
+        },
+        {
+          "height": -1.637,
+          "phase_error": 0.004226245124827027,
+          "slog_error": 0.005706088528565356,
+          "output_normalized_error": 0.004420626303497599,
+          "tetrate_us": 8.653000113554299,
+          "slog_us": 7.273999799508601
+        },
+        {
+          "height": -1.417,
+          "phase_error": 0.013157024131236983,
+          "slog_error": 0.012876092738837164,
+          "output_normalized_error": 0.0072939950223895045,
+          "tetrate_us": 9.055999980773777,
+          "slog_us": 7.3379999957978725
+        },
+        {
+          "height": -1.123,
+          "phase_error": 0.026224081051418824,
+          "slog_error": 0.01642498483124344,
+          "output_normalized_error": 0.0074141616713817166,
+          "tetrate_us": 9.01099992915988,
+          "slog_us": 8.252999978139997
+        },
+        {
+          "height": -0.987,
+          "phase_error": 0.0010456750812128388,
+          "slog_error": 0.00241551049945099,
+          "output_normalized_error": 0.0010456750812128388,
+          "tetrate_us": 5.9559999499469995,
+          "slog_us": 7.289999921340495
+        },
+        {
+          "height": -0.813,
+          "phase_error": 0.008402047293963419,
+          "slog_error": 0.014739968267835968,
+          "output_normalized_error": 0.008402047293963419,
+          "tetrate_us": 5.539999983739108,
+          "slog_us": 6.566999945789576
+        },
+        {
+          "height": -0.637,
+          "phase_error": 0.004226245124827083,
+          "slog_error": 0.005706088528565356,
+          "output_normalized_error": 0.004226245124827083,
+          "tetrate_us": 5.477000086102635,
+          "slog_us": 6.545000069309026
+        },
+        {
+          "height": -0.417,
+          "phase_error": 0.013157024131236983,
+          "slog_error": 0.012876092738837108,
+          "output_normalized_error": 0.013157024131236983,
+          "tetrate_us": 5.591000081039965,
+          "slog_us": 6.9039998925291
+        },
+        {
+          "height": -0.123,
+          "phase_error": 0.026224081051418824,
+          "slog_error": 0.01642498483124344,
+          "output_normalized_error": 0.026224081051418824,
+          "tetrate_us": 5.691999976988882,
+          "slog_us": 6.352000054903328
+        },
+        {
+          "height": 0.013,
+          "phase_error": 0.00104567508121285,
+          "slog_error": 0.0024155104994510387,
+          "output_normalized_error": 0.00480393572061484,
+          "tetrate_us": 5.93700009630993,
+          "slog_us": 11.93600008264184
+        },
+        {
+          "height": 0.187,
+          "phase_error": 0.008402047293963488,
+          "slog_error": 0.014739968267836079,
+          "output_normalized_error": 0.03795385115955294,
+          "tetrate_us": 5.8689998695626855,
+          "slog_us": 10.891999991144985
+        },
+        {
+          "height": 0.363,
+          "phase_error": 0.004226245124827083,
+          "slog_error": 0.005706088528565301,
+          "output_normalized_error": 0.019274404831423272,
+          "tetrate_us": 5.7249999372288585,
+          "slog_us": 11.090999760199338
+        },
+        {
+          "height": 0.583,
+          "phase_error": 0.013157024131236983,
+          "slog_error": 0.012876092738837053,
+          "output_normalized_error": 0.06246357116414347,
+          "tetrate_us": 5.757999897468835,
+          "slog_us": 10.890000266954303
+        },
+        {
+          "height": 0.877,
+          "phase_error": 0.026224081051418824,
+          "slog_error": 0.01642498483124344,
+          "output_normalized_error": 0.12836124697172613,
+          "tetrate_us": 5.8540000463835895,
+          "slog_us": 11.742999777197838
+        },
+        {
+          "height": 1.013,
+          "phase_error": 0.0010456750812129437,
+          "slog_error": 0.00241551049945099,
+          "output_normalized_error": 0.0225483694801556,
+          "tetrate_us": 11.286999797448516,
+          "slog_us": 12.65900005819276
+        },
+        {
+          "height": 1.187,
+          "phase_error": 0.008402047293963405,
+          "slog_error": 0.014739968267835968,
+          "output_normalized_error": 0.24203939317877382,
+          "tetrate_us": 11.650999949779361,
+          "slog_us": 12.528999941423535
+        },
+        {
+          "height": 1.363,
+          "phase_error": 0.004226245124827083,
+          "slog_error": 0.005706088528565134,
+          "output_normalized_error": 0.20797789751103216,
+          "tetrate_us": 11.329999833833426,
+          "slog_us": 12.841999996453524
+        },
+        {
+          "height": 1.583,
+          "phase_error": 0.013157024131236983,
+          "slog_error": 0.012876092738837164,
+          "output_normalized_error": 4.446788646398449,
+          "tetrate_us": 11.227000213693827,
+          "slog_us": 12.40900019183755
+        },
+        {
+          "height": 1.877,
+          "phase_error": 0.026224081051418824,
+          "slog_error": 0.01642498483124344,
+          "output_normalized_error": 203265825.83163288,
+          "tetrate_us": 13.667999883182347,
+          "slog_us": 18.30199995310977
+        }
+      ],
+      "tetrate_us": 8.302049987833016,
+      "slog_us": 10.369299998274073
+    },
+    "after": {
+      "max_phase_error": 6.2182369123600645e-09,
+      "max_slog_error": 1.2197465926178097e-08,
+      "samples": [
+        {
+          "height": -1.987,
+          "phase_error": 6.2182369123600645e-09,
+          "slog_error": 1.2197465926178097e-08,
+          "output_normalized_error": 1.8748205753788975e-07,
+          "tetrate_us": 8.870000019669533,
+          "slog_us": 9.256000048480928
+        },
+        {
+          "height": -1.813,
+          "phase_error": 4.062556069328593e-09,
+          "slog_error": 7.107034294406844e-09,
+          "output_normalized_error": 8.814131202683484e-09,
+          "tetrate_us": 8.977999968919903,
+          "slog_us": 8.792000007815659
+        },
+        {
+          "height": -1.637,
+          "phase_error": 1.2669561511025051e-09,
+          "slog_error": 1.851799158458789e-09,
+          "output_normalized_error": 1.3118300334902244e-09,
+          "tetrate_us": 9.82600002316758,
+          "slog_us": 8.492000051774085
+        },
+        {
+          "height": -1.417,
+          "phase_error": 3.6923773483188427e-09,
+          "slog_error": 3.937946857490715e-09,
+          "output_normalized_error": 2.0817486345858782e-09,
+          "tetrate_us": 9.756000072229654,
+          "slog_us": 8.589999924879521
+        },
+        {
+          "height": -1.123,
+          "phase_error": 6.888669634719236e-10,
+          "slog_error": 4.0558356673159324e-10,
+          "output_normalized_error": 1.9812185225731582e-10,
+          "tetrate_us": 8.938999962992966,
+          "slog_us": 8.820999937597662
+        },
+        {
+          "height": -0.987,
+          "phase_error": 6.218236857716275e-09,
+          "slog_error": 1.2197465815155795e-08,
+          "output_normalized_error": 6.218236857716275e-09,
+          "tetrate_us": 5.951999919489026,
+          "slog_us": 8.061999978963286
+        },
+        {
+          "height": -0.813,
+          "phase_error": 4.062556124839745e-09,
+          "slog_error": 7.107034294406844e-09,
+          "output_normalized_error": 4.062556124839745e-09,
+          "tetrate_us": 6.338999955914915,
+          "slog_us": 7.966000121086836
+        },
+        {
+          "height": -0.637,
+          "phase_error": 1.2669561233469295e-09,
+          "slog_error": 1.8517990474364865e-09,
+          "output_normalized_error": 1.2669561233469295e-09,
+          "tetrate_us": 6.03899999987334,
+          "slog_us": 8.171000226866454
+        },
+        {
+          "height": -0.417,
+          "phase_error": 3.692377403829994e-09,
+          "slog_error": 3.937946690957261e-09,
+          "output_normalized_error": 3.692377403829994e-09,
+          "tetrate_us": 6.1580000328831375,
+          "slog_us": 7.56800000090152
+        },
+        {
+          "height": -0.123,
+          "phase_error": 6.888669634719236e-10,
+          "slog_error": 4.0558356673159324e-10,
+          "output_normalized_error": 6.888669634719236e-10,
+          "tetrate_us": 6.221000221557915,
+          "slog_us": 8.074999786913395
+        },
+        {
+          "height": 0.013,
+          "phase_error": 6.2182368525121046e-09,
+          "slog_error": 1.219746576831826e-08,
+          "output_normalized_error": 2.863603852784052e-08,
+          "tetrate_us": 6.4119999296963215,
+          "slog_us": 12.83799996599555
+        },
+        {
+          "height": 0.187,
+          "phase_error": 4.06255615259532e-09,
+          "slog_error": 7.10703432216242e-09,
+          "output_normalized_error": 1.8708762280931966e-08,
+          "tetrate_us": 6.637999904341996,
+          "slog_us": 13.20300012594089
+        },
+        {
+          "height": 0.363,
+          "phase_error": 1.2669561233469295e-09,
+          "slog_error": 1.8517990474364865e-09,
+          "output_normalized_error": 5.834548578248375e-09,
+          "tetrate_us": 6.5750000067055225,
+          "slog_us": 12.775000068359077
+        },
+        {
+          "height": 0.583,
+          "phase_error": 3.692377403829994e-09,
+          "slog_error": 3.9379467464684126e-09,
+          "output_normalized_error": 1.7004026029086178e-08,
+          "tetrate_us": 6.400000129360706,
+          "slog_us": 12.439000129234046
+        },
+        {
+          "height": 0.877,
+          "phase_error": 6.888669634719236e-10,
+          "slog_error": 4.0558356673159324e-10,
+          "output_normalized_error": 3.1723495457258854e-09,
+          "tetrate_us": 6.281000096350908,
+          "slog_us": 12.587000092025846
+        },
+        {
+          "height": 1.013,
+          "phase_error": 6.218236899349638e-09,
+          "slog_error": 1.2197465704133492e-08,
+          "output_normalized_error": 1.3594831112562045e-07,
+          "tetrate_us": 12.17699988046661,
+          "slog_us": 13.761000009253621
+        },
+        {
+          "height": 1.187,
+          "phase_error": 4.06255615259532e-09,
+          "slog_error": 7.107034294406844e-09,
+          "output_normalized_error": 1.3660390067124603e-07,
+          "tetrate_us": 11.180999863427132,
+          "slog_us": 13.475999876391143
+        },
+        {
+          "height": 1.363,
+          "phase_error": 1.266956095591354e-09,
+          "slog_error": 1.851799158458789e-09,
+          "output_normalized_error": 7.05815976824469e-08,
+          "tetrate_us": 12.654000020120293,
+          "slog_us": 12.970000097993761
+        },
+        {
+          "height": 1.583,
+          "phase_error": 3.692377403829994e-09,
+          "slog_error": 3.93794663544611e-09,
+          "output_normalized_error": 4.6142515331353524e-07,
+          "tetrate_us": 12.075999984517694,
+          "slog_us": 13.57000001007691
+        },
+        {
+          "height": 1.877,
+          "phase_error": 6.888669634719236e-10,
+          "slog_error": 4.0558356673159324e-10,
+          "output_normalized_error": 4.727837549344998e-07,
+          "tetrate_us": 14.495999785140157,
+          "slog_us": 21.009999909438193
+        }
+      ],
+      "tetrate_us": 8.855549996951595,
+      "slog_us": 11.783750000176951
+    }
+  },
+  "1e1000": {
+    "reference_kind": "endpoint-matched model arithmetic",
+    "canonical_reference_available": false,
+    "arithmetic": {
+      "max_phase_error": 1.6653345369377348e-16,
+      "max_slog_error": 2.220446049250313e-16,
+      "samples": [
+        {
+          "height": -1.987,
+          "phase_error": 3.9302328752599536e-19,
+          "slog_error": 0.0,
+          "output_normalized_error": 3.469446951953614e-18,
+          "tetrate_us": 13.4529999922961,
+          "slog_us": 12.091000098735094
+        },
+        {
+          "height": -1.813,
+          "phase_error": 1.0842021724855044e-18,
+          "slog_error": 0.0,
+          "output_normalized_error": 4.336808689942018e-19,
+          "tetrate_us": 13.540000072680414,
+          "slog_us": 12.502000026870519
+        },
+        {
+          "height": -1.637,
+          "phase_error": 2.6020852139652106e-18,
+          "slog_error": 0.0,
+          "output_normalized_error": 0.0,
+          "tetrate_us": 13.875000004190952,
+          "slog_us": 12.453999952413142
+        },
+        {
+          "height": -1.417,
+          "phase_error": 6.938893903907228e-18,
+          "slog_error": 0.0,
+          "output_normalized_error": 0.0,
+          "tetrate_us": 13.858999882359058,
+          "slog_us": 12.012000079266727
+        },
+        {
+          "height": -1.123,
+          "phase_error": 5.551115123125783e-17,
+          "slog_error": 0.0,
+          "output_normalized_error": 1.0842021724855044e-19,
+          "tetrate_us": 14.028000005055219,
+          "slog_us": 12.149999965913594
+        },
+        {
+          "height": -0.987,
+          "phase_error": 4.0657581468206416e-20,
+          "slog_error": 0.0,
+          "output_normalized_error": 4.0657581468206416e-20,
+          "tetrate_us": 8.720999758224934,
+          "slog_us": 10.111999872606248
+        },
+        {
+          "height": -0.813,
+          "phase_error": 8.673617379884035e-19,
+          "slog_error": 1.1102230246251565e-16,
+          "output_normalized_error": 8.673617379884035e-19,
+          "tetrate_us": 8.674999990034848,
+          "slog_us": 9.976000001188368
+        },
+        {
+          "height": -0.637,
+          "phase_error": 0.0,
+          "slog_error": 0.0,
+          "output_normalized_error": 0.0,
+          "tetrate_us": 8.607000054325908,
+          "slog_us": 9.73600021097809
+        },
+        {
+          "height": -0.417,
+          "phase_error": 1.3877787807814457e-17,
+          "slog_error": 5.551115123125783e-17,
+          "output_normalized_error": 1.3877787807814457e-17,
+          "tetrate_us": 8.596999978180975,
+          "slog_us": 9.991000115405768
+        },
+        {
+          "height": -0.123,
+          "phase_error": 5.551115123125783e-17,
+          "slog_error": 0.0,
+          "output_normalized_error": 5.551115123125783e-17,
+          "tetrate_us": 8.459000091534108,
+          "slog_us": 9.367999737150967
+        },
+        {
+          "height": 0.013,
+          "phase_error": 2.710505431213761e-20,
+          "slog_error": 6.938893903907228e-18,
+          "output_normalized_error": 0.0,
+          "tetrate_us": 9.308000153396279,
+          "slog_us": 14.039000088814646
+        },
+        {
+          "height": 0.187,
+          "phase_error": 2.168404344971009e-19,
+          "slog_error": 2.7755575615628914e-17,
+          "output_normalized_error": 4.11284132389231e-16,
+          "tetrate_us": 9.57600015681237,
+          "slog_us": 14.663000183645636
+        },
+        {
+          "height": 0.363,
+          "phase_error": 0.0,
+          "slog_error": 0.0,
+          "output_normalized_error": 0.0,
+          "tetrate_us": 9.560000034980476,
+          "slog_us": 13.832999975420535
+        },
+        {
+          "height": 0.583,
+          "phase_error": 1.3877787807814457e-17,
+          "slog_error": 0.0,
+          "output_normalized_error": 1.6343014110443594e-14,
+          "tetrate_us": 11.944999860133976,
+          "slog_us": 14.392999873962253
+        },
+        {
+          "height": 0.877,
+          "phase_error": 1.6653345369377348e-16,
+          "slog_error": 1.1102230246251565e-16,
+          "output_normalized_error": null,
+          "tetrate_us": 11.584000021684915,
+          "slog_us": 16.795000119600445
+        },
+        {
+          "height": 1.013,
+          "phase_error": 2.236166980751353e-19,
+          "slog_error": 2.220446049250313e-16,
+          "output_normalized_error": null,
+          "tetrate_us": 17.189000209327787,
+          "slog_us": 21.920999861322343
+        },
+        {
+          "height": 1.187,
+          "phase_error": 4.336808689942018e-19,
+          "slog_error": 0.0,
+          "output_normalized_error": null,
+          "tetrate_us": 16.77299995208159,
+          "slog_us": 22.367000055965036
+        },
+        {
+          "height": 1.363,
+          "phase_error": 0.0,
+          "slog_error": 0.0,
+          "output_normalized_error": null,
+          "tetrate_us": 17.305999936070293,
+          "slog_us": 21.914999815635383
+        },
+        {
+          "height": 1.583,
+          "phase_error": 1.3877787807814457e-17,
+          "slog_error": 0.0,
+          "output_normalized_error": null,
+          "tetrate_us": 21.410000044852495,
+          "slog_us": 23.90999987255782
+        },
+        {
+          "height": 1.877,
+          "phase_error": 1.6653345369377348e-16,
+          "slog_error": 2.220446049250313e-16,
+          "output_normalized_error": null,
+          "tetrate_us": 23.855000035837293,
+          "slog_us": 29.331999830901623
+        }
+      ],
+      "tetrate_us": 14.6507500030566,
+      "slog_us": 15.542449997155927
+    }
+  }
+}

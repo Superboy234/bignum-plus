@@ -28,6 +28,11 @@ values from gp-tetration by Janis Justus (Copyright (c) 2026). The MIT
 terms above also apply to that material. Source and upstream license:
 https://github.com/Lightrunnerwastaken/gp-tetration/blob/main/LICENSE
 
+The additional numerical phase samples in _large_data.py and
+research/large_base_reference.json were generated with gp-tetration commit
+23ab1955b8b6576602a26bf2810c350f093ab929, using the original and forked
+fatou.gp engines. The MIT terms above also cover that material.
+
 The base-e Taylor coefficients in _natural.py are numerical data from
 Sheldon Levenstein's Kneser calculation, published at
 https://www.tetrationforum.org/showthread.php?tid=993.
