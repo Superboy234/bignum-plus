@@ -749,15 +749,28 @@ class BigNum(BigNumCodec, HyperOperations):
         return self ** degree.reciprocal()
 
     def iterated_pow(self, exponent: BigNum | float, iter: int) -> BigNum:
+        count = int(iter)
+        if count < 0 or count != iter:
+            raise ValueError("iteration count must be a nonnegative integer")
         result = self.copy()
-        for _ in range(max(1, int(iter))):
+        for _ in range(count):
             result **= exponent
         return result
 
     def _float_function(self, function) -> float:
         value = self.to_float(percision=False)
         if value is None:
-            return math.nan
+            if self.isnan():
+                return math.nan
+            if self.isfinite() and function in (math.asinh, math.acosh):
+                if function is math.acosh and self.sign < 0:
+                    return math.nan
+                # Beyond binary64 range, asinh(x) and acosh(x) differ from
+                # ln(2*abs(x)) by much less than one output ulp.
+                logarithm = abs(self).ln().to_float(percision=False)
+                result = math.inf if logarithm is None else logarithm + math.log(2)
+                return math.copysign(result, self.sign) if function is math.asinh else result
+            value = math.copysign(math.inf, self.sign)
         try:
             return function(value)
         except ValueError:

@@ -93,14 +93,18 @@ class TetrationSegment:
         return self._float_knots
 
     @staticmethod
-    def _evaluate(xs: tuple[_Scalar, ...], ys: tuple[_Scalar, ...], x: _Scalar) -> _Scalar:
+    def _evaluate(
+        xs: tuple[_Scalar, ...], ys: tuple[_Scalar, ...], x: _Scalar, *, origin: _Scalar = 0,
+    ) -> _Scalar:
         if not xs[0] <= x <= xs[-1]:
             raise ValueError("argument is outside the segment")
         right = bisect_left(xs, x)
         if xs[right] == x:
-            return ys[right]
+            return ys[right] - origin
         left = right - 1
-        return ys[left] + (x - xs[left]) / (xs[right] - xs[left]) * (ys[right] - ys[left])
+        if origin and x - xs[left] > xs[right] - x:
+            return (ys[right] - origin) - (xs[right] - x) / (xs[right] - xs[left]) * (ys[right] - ys[left])
+        return (ys[left] - origin) + (x - xs[left]) / (xs[right] - xs[left]) * (ys[right] - ys[left])
 
 
 def tetration_query_budget(

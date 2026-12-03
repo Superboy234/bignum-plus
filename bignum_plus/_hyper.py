@@ -18,6 +18,8 @@ if TYPE_CHECKING:
 _MIN_TOWER_BASE = math.exp(-math.e)
 _MAX_TOWER_BASE = math.exp(1 / math.e)
 _BRANCH_POINT = -1 / math.e
+# The rounded binary64 branch point is this far below the exact -1/e.
+_BRANCH_POINT_ERROR = 1.2428753672788363e-17
 _FloatKnots = tuple[tuple[float, ...], tuple[float, ...]]
 _Cubics = tuple[tuple[float, float, float], ...]
 
@@ -74,6 +76,10 @@ class HyperOperations:
 
         steps = math.floor(h)
         fraction = h - steps
+        if fraction == 1:
+            # A negative sub-ulp height can round h - floor(h) up to 1.
+            steps += 1
+            fraction = 0.0
         if not fraction:
             if self.iszero() and steps > 0:
                 # Use 0^0 = 1 for this discrete tower recurrence.
@@ -118,16 +124,46 @@ class HyperOperations:
                 fraction -= 1
                 steps += 1
 
-        if anchor == one and (steps < -2 or (steps == -2 and fraction == 0)):
+        unit_anchor = anchor is one or anchor == one
+        if unit_anchor and (steps < -2 or (steps == -2 and fraction == 0)):
             return cls._nan()
+        if steps in (-1, -2) and fraction and unit_anchor and (knots is not None or use_table):
+            if max_iters < -steps:
+                return cls._nan()
+            # Work with a small difference from the nearest endpoint. Forming
+            # T(t) first can round it to 1 or base and erase the subsequent log.
+            log_base = math.log(base_float)
+            origin = 1.0 if fraction <= .5 else base_float
+            if knots is not None:
+                delta = TetrationSegment._evaluate(*knots, fraction, origin=origin)
+            else:
+                delta = cls._interpolate_critical_row(
+                    fraction, cls._critical_tetration_row(base_float), origin=origin)
+            if origin != 1 and delta / base_float <= -.5:
+                # A custom segment can remain close to 1 even at large t.
+                if knots is not None:
+                    delta = TetrationSegment._evaluate(*knots, fraction, origin=1.)
+                else:
+                    delta = cls._interpolate_critical_row(
+                        fraction, cls._critical_tetration_row(base_float), origin=1.)
+                origin = 1.
+            if origin == 1:
+                phase = cls.from_float(math.log1p(delta) / log_base)
+                return phase if steps == -1 else self._tower_log(phase)
+            correction = math.log1p(delta / base_float) / log_base
+            return cls.from_float(1 + correction if steps == -1 else math.log1p(correction) / log_base)
         if not fraction:
             seed = anchor
         elif knots is not None:
             seed = cls.from_float(TetrationSegment._evaluate(*knots, fraction))
         elif use_table:
             seed = cls.from_float(self.tetrate_critical(base_float, fraction))
-        elif anchor == one:
+        elif unit_anchor:
             if smooth is not None:
+                if steps == -2 and fraction > .5:
+                    correction = self._smooth_fraction(fraction, smooth, origin=1)
+                    if correction > -.5:
+                        return cls.from_float(math.log1p(correction) / smooth) if max_iters > 1 else cls._nan()
                 fraction = self._smooth_fraction(fraction, smooth)
             if steps == -1:
                 return cls.from_float(fraction) if max_iters > 0 else cls._nan()
@@ -242,7 +278,35 @@ class HyperOperations:
             return math.inf if value.ispos() else None
 
         one = cls._one()
-        if not use_table and knots is None and anchor == one and value < one:
+        unit_anchor = anchor == one
+        if unit_anchor and value < one:
+            if use_table or knots is not None:
+                if max_iters < (2 if value.isneg() else 1):
+                    return None
+                log_base = math.log(base_float)
+                y = value.to_float(percision=False)
+                if y is None:
+                    y = -math.inf
+                if value.isneg():
+                    phase = math.exp(log_base * y)
+                    complement = math.expm1(log_base * y)
+                    whole = -2
+                else:
+                    phase, complement, whole = y, y - 1, -1
+                midpoint_log_ratio = math.log1p((1 / base_float - 1) / 2)
+                if log_base * complement < midpoint_log_ratio:
+                    origin = 1.
+                    delta = math.expm1(log_base * phase)
+                else:
+                    origin = base_float
+                    delta = base_float * math.expm1(log_base * complement)
+                if knots is not None:
+                    xs, ys = knots
+                    fraction = TetrationSegment._evaluate(tuple(y - origin for y in ys), xs, delta)
+                else:
+                    fraction = self._invert_critical_row(
+                        delta, self._critical_tetration_row(base_float), origin=origin)
+                return whole, fraction
             if value.isneg():
                 if max_iters < 2:
                     return None
@@ -257,19 +321,19 @@ class HyperOperations:
                 fraction = self._invert_smooth_fraction(fraction, smooth)
             return None if fraction is None else (whole, fraction)
 
-        end = self if anchor == one else self ** anchor
+        end = self if unit_anchor else self ** anchor
         if end == anchor or not end.isfinite():
             return None
         increasing = end > anchor
         low, high = (anchor, end) if increasing else (end, anchor)
-        start_log = anchor.ln() if anchor != one else None
+        start_log = None if unit_anchor else anchor.ln()
         if start_log is not None:
             span = end.ln() - start_log
             if span.iszero():
                 return None
 
         whole = 0
-        if anchor == one and self.layers == value.layers == 0 and value > end and max_iters > 0:
+        if unit_anchor and self.layers == value.layers == 0 and value > end and max_iters > 0:
             from ._core import BigNum
 
             if cls is BigNum:
@@ -351,14 +415,17 @@ class HyperOperations:
         return None
 
     @classmethod
-    def _smooth_fraction(cls, t: float, log_base: float) -> float:
+    def _smooth_fraction(cls, t: float, log_base: float, *, origin: float = 0.0) -> float:
         curve = cls._large_phase_curve(log_base)
         if curve is not None:
-            return cls._interpolate_critical_row(t, *curve)
+            return cls._interpolate_critical_row(t, *curve, origin=origin)
         # A(t) = (log(base)**t - 1) / (log(base) - 1). Its endpoint
         # derivatives satisfy A'(1) = log(base) * A'(0).
         phase = math.log(log_base)
-        return math.expm1(phase * t) / (log_base - 1) if phase else t
+        if origin == 1:
+            return log_base * math.expm1(phase * (t - 1)) / (log_base - 1) if phase else t - 1
+        value = math.expm1(phase * t) / (log_base - 1) if phase else t
+        return cls._clamp(value, 0.0, 1.0) - origin
 
     @classmethod
     def _invert_smooth_fraction(cls, value: float, log_base: float) -> float:
@@ -591,26 +658,48 @@ class HyperOperations:
         if h == 1 or self == one:
             return self.copy()
 
+        if base is not None:
+            hint = self._ensure_other(base)
+            if one < hint and hint.isfinite() and hint.tetrate(h, analytic=analytic) == self:
+                return hint.copy()
+        if analytic and not h.is_integer():
+            # The table/fallback switches need not be continuous in the base.
+            # Check their anchor roots before a bracketed continuous search.
+            for text in (str(CRITICAL_HEADERS[0]), str(CRITICAL_HEADERS[-1]), *LARGE_PHASE_ROWS):
+                anchor = cls.from_str(text)
+                if anchor.tetrate(h) == self:
+                    return anchor
+
         low = cls._zero()
         ceiling = self.log10()
         if h < 1:
-            ceiling = max(ceiling / h, one) if analytic else ceiling / h
-        high = min(one, ceiling)
+            high = max(ceiling / h, one)
+            ceiling = None
+        else:
+            high = min(one, ceiling)
 
         def measure(log_base: BigNum) -> tuple[BigNum, BigNum]:
             candidate = log_base._pow10()
+            if analytic and not h.is_integer() and candidate.layers == 0:
+                for text in LARGE_PHASE_ROWS:
+                    anchor_base = float(text)
+                    if abs(candidate.log - anchor_base) < 32 * math.ulp(anchor_base):
+                        # Isolated phase-table points were checked above.
+                        # Keep the bracketing search on the fallback curve.
+                        candidate = cls.from_float(anchor_base + 64 * math.ulp(anchor_base))
+                        break
             return candidate, candidate.tetrate(h, analytic=analytic)
 
         if base is not None:
             hint = self._ensure_other(base)
             if one < hint and hint.isfinite():
-                high = min(hint.log10(), ceiling)
+                high = hint.log10() if ceiling is None else min(hint.log10(), ceiling)
 
         candidate, result = measure(high)
         for _ in range(max_iters):
             if result.isnan() or result >= self:
                 break
-            low, high = high, min(high * 2, ceiling)
+            low, high = high, high * 2 if ceiling is None else min(high * 2, ceiling)
             if low == high:
                 break
             candidate, result = measure(high)
@@ -663,7 +752,8 @@ class HyperOperations:
         # The two branches meet at -1/e. The local series in NIST DLMF §4.13
         # avoids dividing a rounded residual by a derivative close to zero.
         if 0 < x - _BRANCH_POINT < 1e-8:
-            p = math.sqrt(2 * math.e * (x - _BRANCH_POINT))
+            distance = math.fsum((x, -_BRANCH_POINT, -_BRANCH_POINT_ERROR))
+            p = math.sqrt(2 * math.e * distance)
             if branch == -1:
                 p = -p
             return -1 + p * (1 + p * (-1 / 3 + p * (11 / 72 - p * 43 / 540)))
@@ -749,6 +839,7 @@ class HyperOperations:
     @classmethod
     def _interpolate_critical_row(
         cls, height: float, knots: Sequence[float], coefficients: _Cubics | None = None,
+        *, origin: float = 0.0,
     ) -> float:
         """Uniform-grid PCHIP using Fritsch–Butland harmonic slopes.
 
@@ -760,10 +851,12 @@ class HyperOperations:
         position = cls._clamp(height, 0.0, 1.0) * (len(knots) - 1)
         index = int(position)
         if index == len(knots) - 1:
-            return knots[index]
+            return knots[index] - origin
         t = position - index
         a, b, c = cls._critical_cubic(knots, index) if coefficients is None else coefficients[index]
-        return knots[index] + t * (a + t * (b + t * c))
+        if origin and t > .5:
+            return (knots[index + 1] - origin) + (t - 1) * (a + (t + 1) * b + (t * (t + 1) + 1) * c)
+        return (knots[index] - origin) + t * (a + t * (b + t * c))
 
     @staticmethod
     def _critical_cubic(knots: Sequence[float], index: int) -> tuple[float, float, float]:
@@ -812,13 +905,16 @@ class HyperOperations:
     @classmethod
     def _invert_critical_row(
         cls, value: float, knots: Sequence[float], coefficients: _Cubics | None = None,
+        *, origin: float = 0.0,
     ) -> float:
-        index = cls._find_interval(knots, value)
-        if value <= knots[0]:
+        index = cls._find_interval(knots, value + origin)
+        if value <= knots[0] - origin:
             return 0.0
-        if value >= knots[-1]:
+        if value >= knots[-1] - origin:
             return 1.0
-        offset = value - knots[index]
+        if index > 0 and value < knots[index] - origin:
+            index -= 1
+        offset = value - (knots[index] - origin)
         if offset == 0:
             return index / (len(knots) - 1)
         a, b, c = cls._critical_cubic(knots, index) if coefficients is None else coefficients[index]

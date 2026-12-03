@@ -140,6 +140,8 @@ print(tower_crossing_height_bounds("1e-40"))
 
 BigNum 的 `==` 比較儲存的數值表示。`isclose` 可比較同號同層的近似值。十進位位移 `x << k` 與 `x >> k` 分別乘與除以 `10**k`。超出分層表示精度時，取餘可能回傳 `NaN`。Python 的 `math.ceil(x)` 與 `round(x)` 回傳整數。`x.ceil()` 回傳 BigNum。
 
+`iterated_pow(exponent, 0)` 回傳原值副本，次數需為非負整數。`sroot` 尋找底數至少為 1 的一個超根；不同基本段近似可能提供多個解，可用 `base=` 提示指定已知候選。[邊界測試範圍與修正](../research/EDGE_TESTS.md)
+
 在套件上一層目錄執行測試。
 
 ```powershell
